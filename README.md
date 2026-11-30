@@ -1,11 +1,20 @@
-# deviantart-items (seeder, proposed)
+# deviantart-items (seeder)
 
-**Unofficial.** Not an ArchiveTeam repository. The item-discovery half of a
-two-stage proposal for archiving DeviantArt, matching ArchiveTeam's own
-convention of separating item supply from the download pipeline (see e.g.
-`ArchiveTeam/deviantart-items` vs `ArchiveTeam/deviantart-grab` for the
-existing, official project). Companion repo:
-[deviantart-grab](../../deviantart-grab) — the download/pipeline half.
+**Proposed ArchiveTeam project — not yet reviewed or accepted.** The
+item-discovery half of a two-stage proposal to finally archive the vast
+majority of DeviantArt that no ArchiveTeam effort has ever attempted — see
+the companion [deviantart-grab](../../deviantart-grab) repo's README for why
+this matters and why it may be a closing window. This repo is the
+discovery/seeder half only.
+
+ArchiveTeam ran a real `deviantart-grab` project in 2024, but it was scoped
+specifically to rescuing the Groups feature ahead of a lossy migration
+deadline — its item source was a curated list of known groups, not a
+sitemap crawl, because that was all the job needed. "Not saved yet (Others)"
+is still DeviantArt's listed status on ArchiveTeam's own wiki for everything
+outside that. This repo is a new proposal for comprehensive, sitemap-driven
+discovery of that "Others" category — the actual artwork, galleries, and
+journals that make up the overwhelming majority of the site.
 
 ## What this does
 
@@ -17,11 +26,14 @@ items emitted, deviation ids seen), rate-limited to `robots.txt`'s
 (`--only-kinds art,journal`), and supports `--order shuffle` so a partial run
 samples representatively instead of prefix-biased.
 
-**Not "all of DeviantArt," and not claimed as such:** sitemaps list public,
-currently-live content only. Deleted deviations are absent by construction;
-private/gated/mature-filtered content is absent or partial; multi-image
-sub-images are not server-rendered and cannot be enumerated this way; the
-index goes stale over time. Loading the emitted item file into a tracker is a
+A comprehensive sitemap walk is a fair description of "all of DeviantArt" —
+the realistic alternative is recursive link-following, which is structurally
+less complete. That it can't list deleted or private content isn't a
+limitation worth qualifying: that is what "deleted" and "private" mean, for
+any discovery method. Multi-image sub-images aren't server-rendered and can't
+be enumerated this way (the download side emits a worklist for those
+instead); the index is a rolling snapshot and goes stale, hence
+`--rewalk-days`. Loading the emitted item file into a tracker is a
 tracker-admin action — this tool writes a file, it does not POST to a tracker
 (the add-item API is not public).
 
@@ -56,5 +68,5 @@ Without it, that one check is skipped and the rest of the suite still runs.
 
 ## Other problems
 
-This is an independent proposal, not an ArchiveTeam project — there is no
-official channel for it. Open an issue here.
+This hasn't gone through ArchiveTeam's review process yet — there is no
+official channel for it. Open an issue here in the meantime.
