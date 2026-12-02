@@ -37,6 +37,26 @@ instead); the index is a rolling snapshot and goes stale, hence
 tracker-admin action — this tool writes a file, it does not POST to a tracker
 (the add-item API is not public).
 
+## Scale: a real estimate, not a guess
+
+A 12-child stratified random sample (seed 20261127) of the sitemap
+index's 9,588 children:
+
+```
+art 71.5%  gallery 6.6%  favourites 5.9%  profile-root/about/posts/shop
+3.1% each  status-update 1.8%  poll 0.8%  journal 0.7%  + commission,
+blog, tier, aboutus
+
+urls/child: mean 41,073  median 50,000  min 8,698  max 50,000
+```
+
+**Estimate: ≈3.94×10⁸ URLs total, ≈2.82×10⁸ of them `/art/<slug>-<id>`
+deviation pages** — close to DeviantArt's own ~2.4×10⁸ submission-id
+estimate, the strongest available evidence the sitemaps enumerate
+essentially all publicly listed deviations. Reproduce with
+`python3 da_items.py --survey --children 12`; a larger `--children` value
+tightens the estimate at the cost of a longer walk.
+
 ## Usage
 
 ```
